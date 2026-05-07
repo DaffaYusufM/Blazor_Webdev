@@ -1,0 +1,43 @@
+﻿@page "/"
+
+<PageTitle>EventEase</PageTitle>
+
+<h1>Upcoming Events</h1>
+
+@if (events == null)
+{
+    <p>Loading events...</p>
+}
+else
+{
+    @foreach (var item in events)
+    {
+        <EventCard EventName="@item.Name"
+                   EventDate="@item.Date"
+                   Location="@item.Location" />
+    }
+}
+
+@code {
+
+    private List<EventModel>? events;
+
+    protected override void OnInitialized()
+    {
+        events = Enumerable.Range(1, 100)
+            .Select(i => new EventModel
+            {
+                Name = $"Event {i}",
+                Date = DateTime.Now.AddDays(i).ToShortDateString(),
+                Location = $"Location {i}"
+            })
+            .ToList();
+    }
+
+    public class EventModel
+    {
+        public string Name { get; set; } = "";
+        public string Date { get; set; } = "";
+        public string Location { get; set; } = "";
+    }
+}

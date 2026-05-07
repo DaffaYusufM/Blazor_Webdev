@@ -1,0 +1,63 @@
+<div class="card p-3 m-2 border rounded">
+
+    @if (string.IsNullOrWhiteSpace(EventName))
+    {
+        <p class="text-danger">
+            Invalid event name
+        </p>
+    }
+    else
+    {
+        <h3>@EventName</h3>
+    }
+
+    @if (string.IsNullOrWhiteSpace(EventDate))
+    {
+        <p class="text-warning">
+            Date is required
+        </p>
+    }
+    else
+    {
+        <p>Date: @EventDate</p>
+    }
+
+    @if (string.IsNullOrWhiteSpace(Location))
+    {
+        <p class="text-warning">
+            Location is required
+        </p>
+    }
+    else
+    {
+        <p>Location: @Location</p>
+    }
+
+    <input class="form-control"
+           @bind="UserComment"
+           placeholder="Add comment" />
+
+    @if (UserComment.Length > 100)
+    {
+        <p class="text-danger">
+            Comment is too long
+        </p>
+    }
+
+    <p>Your Comment: @UserComment</p>
+
+</div>
+
+@code {
+
+    [Parameter]
+    public string EventName { get; set; } = "";
+
+    [Parameter]
+    public string EventDate { get; set; } = "";
+
+    [Parameter]
+    public string Location { get; set; } = "";
+
+    private string UserComment = "";
+}
