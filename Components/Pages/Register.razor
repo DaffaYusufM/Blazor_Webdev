@@ -1,5 +1,82 @@
 @page "/register"
+@using EventEaseApp.Models
+@using EventEaseApp.Services
+@inject UserSessionService SessionService
+@inject NavigationManager Navigation
 
-<h3>Registration Page</h3>
+<PageTitle>Join EventEase</PageTitle>
 
-<p>Register for the event here.</p>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card event-card p-4">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold">Create Account</h2>
+                    <p class="text-muted">Start managing your events with ease.</p>
+                </div>
+
+                <EditForm Model="@user" OnValidSubmit="HandleSubmit">
+                    <DataAnnotationsValidator />
+
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <InputText class="form-control input-premium" @bind-Value="user.Name" placeholder="e.g. Daffa Yusuf" />
+                        <ValidationMessage For="@(() => user.Name)" class="text-danger small" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <InputText class="form-control input-premium" @bind-Value="user.Email" placeholder="name@example.com" />
+                        <ValidationMessage For="@(() => user.Email)" class="text-danger small" />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Organization (Optional)</label>
+                        <InputText class="form-control input-premium" @bind-Value="organization" placeholder="Your company or school" />
+                    </div>
+
+                    <button class="btn btn-primary w-100 py-3 fw-bold rounded-3" type="submit" disabled="@isSubmitting">
+                        @if (isSubmitting)
+                        {
+                            <span class="spinner-border spinner-border-sm me-2"></span>
+                        }
+                        Create Account
+                    </button>
+                </EditForm>
+
+                @if (submitted)
+                {
+                    <div class="alert alert-success mt-4 d-flex align-items-center">
+                        <i class="bi bi-check-circle-fill me-2 fs-4"></i>
+                        <div>
+                            <strong>Success!</strong> Redirecting you home...
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private UserRegistration user = new();
+    private string organization = "";
+    private bool submitted = false;
+    private bool isSubmitting = false;
+
+    private async Task HandleSubmit()
+    {
+        isSubmitting = true;
+        await Task.Delay(1000); // Simulate network latency
+
+        SessionService.UserName = user.Name;
+        SessionService.IsLoggedIn = true;
+        
+        submitted = true;
+        isSubmitting = false;
+
+        // Redirect after a short delay
+        await Task.Delay(1500);
+        Navigation.NavigateTo("/");
+    }
+}

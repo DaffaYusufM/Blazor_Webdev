@@ -23,7 +23,6 @@ C:\Users\Daffa Yusuf\OneDrive\Desktop\Coursera_Blazor_Daffa Yusf M\EventEaseApp\
 C:\Users\Daffa Yusuf\OneDrive\Desktop\Coursera_Blazor_Daffa Yusf M\EventEaseApp\obj\Debug\net10.0\scopedcss\Components\Layout\ReconnectModal.razor.rz.scp.css
 C:\Users\Daffa Yusuf\OneDrive\Desktop\Coursera_Blazor_Daffa Yusf M\EventEaseApp\obj\Debug\net10.0\scopedcss\bundle\EventEaseApp.styles.css
 C:\Users\Daffa Yusuf\OneDrive\Desktop\Coursera_Blazor_Daffa Yusf M\EventEaseApp\obj\Debug\net10.0\scopedcss\projectbundle\EventEaseApp.bundle.scp.css
-C:\Users\Daffa Yusuf\OneDrive\Desktop\Coursera_Blazor_Daffa Yusf M\EventEaseApp\obj\Debug\net10.0\compressed\4y65js60jf-{0}-khy4lop6wu-khy4lop6wu.gz
 C:\Users\Daffa Yusuf\OneDrive\Desktop\Coursera_Blazor_Daffa Yusf M\EventEaseApp\obj\Debug\net10.0\compressed\r3tq1hup60-{0}-bqjiyaj88i-bqjiyaj88i.gz
 C:\Users\Daffa Yusuf\OneDrive\Desktop\Coursera_Blazor_Daffa Yusf M\EventEaseApp\obj\Debug\net10.0\compressed\yaz73wh7oo-{0}-c2jlpeoesf-c2jlpeoesf.gz
 C:\Users\Daffa Yusuf\OneDrive\Desktop\Coursera_Blazor_Daffa Yusf M\EventEaseApp\obj\Debug\net10.0\compressed\wkcub4mhl4-{0}-erw9l3u2r3-erw9l3u2r3.gz
@@ -83,3 +82,5 @@ C:\Users\Daffa Yusuf\OneDrive\Desktop\Coursera_Blazor_Daffa Yusf M\EventEaseApp\
 C:\Users\Daffa Yusuf\OneDrive\Desktop\Coursera_Blazor_Daffa Yusf M\EventEaseApp\obj\Debug\net10.0\EventEaseApp.pdb
 C:\Users\Daffa Yusuf\OneDrive\Desktop\Coursera_Blazor_Daffa Yusf M\EventEaseApp\obj\Debug\net10.0\EventEaseApp.genruntimeconfig.cache
 C:\Users\Daffa Yusuf\OneDrive\Desktop\Coursera_Blazor_Daffa Yusf M\EventEaseApp\obj\Debug\net10.0\ref\EventEaseApp.dll
+C:\Users\Daffa Yusuf\OneDrive\Desktop\Coursera_Blazor_Daffa Yusf M\EventEaseApp\obj\Debug\net10.0\EventEaseApp.sourcelink.json
+C:\Users\Daffa Yusuf\OneDrive\Desktop\Coursera_Blazor_Daffa Yusf M\EventEaseApp\obj\Debug\net10.0\compressed\4y65js60jf-{0}-gipjzrs05v-gipjzrs05v.gz

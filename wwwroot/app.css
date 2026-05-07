@@ -58,3 +58,51 @@ h1:focus {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
     text-align: start;
 }
+
+/* Premium Card Design */
+.event-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.event-card-header {
+    background: linear-gradient(135deg, #1b6ec2, #006bb7);
+    color: white;
+    padding: 1.5rem;
+}
+
+.event-card-body {
+    padding: 1.5rem;
+}
+
+.event-badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-upcoming { background: #e3f2fd; color: #1976d2; }
+.badge-location { background: #f5f5f5; color: #616161; }
+
+.input-premium {
+    border-radius: 12px;
+    border: 2px solid #eee;
+    padding: 0.8rem;
+    transition: border-color 0.3s;
+}
+
+.input-premium:focus {
+    border-color: #1b6ec2;
+    box-shadow: none;
+}

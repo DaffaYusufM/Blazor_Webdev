@@ -1,55 +1,60 @@
-<div class="card p-3 m-2 border rounded">
+<div class="event-card m-3">
+    <div class="event-card-header">
+        @if (string.IsNullOrWhiteSpace(EventName))
+        {
+            <h4 class="m-0 text-warning">Unnamed Event</h4>
+        }
+        else
+        {
+            <h4 class="m-0">@EventName</h4>
+        }
+    </div>
 
-    @if (string.IsNullOrWhiteSpace(EventName))
-    {
-        <p class="text-danger">
-            Invalid event name
-        </p>
-    }
-    else
-    {
-        <h3>@EventName</h3>
-    }
+    <div class="event-card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="event-badge badge-upcoming">
+                <i class="bi bi-calendar"></i> @(string.IsNullOrWhiteSpace(EventDate) ? "TBD" : EventDate)
+            </span>
+            <span class="event-badge badge-location">
+                <i class="bi bi-geo-alt"></i> @(string.IsNullOrWhiteSpace(Location) ? "Remote" : Location)
+            </span>
+        </div>
 
-    @if (string.IsNullOrWhiteSpace(EventDate))
-    {
-        <p class="text-warning">
-            Date is required
-        </p>
-    }
-    else
-    {
-        <p>Date: @EventDate</p>
-    }
+        <div class="mb-3">
+            <label class="form-label small text-muted">RSVP Status</label>
+            <select class="form-select input-premium" @bind="RSVPStatus">
+                <option value="Not Going">Not Going</option>
+                <option value="Interested">Interested</option>
+                <option value="Going">Going</option>
+            </select>
+        </div>
 
-    @if (string.IsNullOrWhiteSpace(Location))
-    {
-        <p class="text-warning">
-            Location is required
-        </p>
-    }
-    else
-    {
-        <p>Location: @Location</p>
-    }
+        <div class="mb-3">
+            <label class="form-label small text-muted">Your Notes</label>
+            <textarea class="form-control input-premium"
+                      @bind="UserComment"
+                      @bind:event="oninput"
+                      placeholder="Add a comment..."
+                      rows="2"></textarea>
+            
+            <div class="d-flex justify-content-between mt-1">
+                <span class="small @(UserComment.Length > 100 ? "text-danger" : "text-muted")">
+                    @UserComment.Length / 100
+                </span>
+                @if (UserComment.Length > 100)
+                {
+                    <span class="small text-danger italic">Too long!</span>
+                }
+            </div>
+        </div>
 
-    <input class="form-control"
-           @bind="UserComment"
-           placeholder="Add comment" />
-
-    @if (UserComment.Length > 100)
-    {
-        <p class="text-danger">
-            Comment is too long
-        </p>
-    }
-
-    <p>Your Comment: @UserComment</p>
-
+        <div class="p-2 bg-light rounded small">
+            <strong>Preview:</strong> @RSVPStatus - @(string.IsNullOrEmpty(UserComment) ? "No notes yet" : UserComment)
+        </div>
+    </div>
 </div>
 
 @code {
-
     [Parameter]
     public string EventName { get; set; } = "";
 
@@ -60,4 +65,5 @@
     public string Location { get; set; } = "";
 
     private string UserComment = "";
+    private string RSVPStatus = "Not Going";
 }
